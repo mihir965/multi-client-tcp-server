@@ -22,7 +22,7 @@ CMAKE_AR:FILEPATH=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDef
 
 //Choose the type of build, options are: None Debug Release RelWithDebInfo
 // MinSizeRel ...
-CMAKE_BUILD_TYPE:STRING=
+CMAKE_BUILD_TYPE:STRING=Debug
 
 //Enable/Disable color output during build.
 CMAKE_COLOR_MAKEFILE:BOOL=ON
@@ -375,4 +375,24 @@ CMAKE_TAPI-ADVANCED:INTERNAL=1
 CMAKE_UNAME:INTERNAL=/usr/bin/uname
 //ADVANCED property for variable: CMAKE_VERBOSE_MAKEFILE
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
+//Test HAVE_ASAN
+HAVE_ASAN:INTERNAL=
+//Test HAVE__O0
+HAVE__O0:INTERNAL=1
+//Test HAVE__Wall
+HAVE__Wall:INTERNAL=1
+//Test HAVE__Wconversion
+HAVE__Wconversion:INTERNAL=1
+//Test HAVE__Wdouble_promotion
+HAVE__Wdouble_promotion:INTERNAL=1
+//Test HAVE__Wextra
+HAVE__Wextra:INTERNAL=1
+//Test HAVE__Wpedantic
+HAVE__Wpedantic:INTERNAL=1
+//Test HAVE__Wshadow
+HAVE__Wshadow:INTERNAL=1
+//Test HAVE__fno_omit_frame_pointer
+HAVE__fno_omit_frame_pointer:INTERNAL=1
+//Test HAVE__g
+HAVE__g:INTERNAL=1
 
