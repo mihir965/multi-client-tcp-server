@@ -473,3 +473,365 @@ events:
       LTO support using: LLVM version 17.0.0 (static support for 29, runtime is 29)
       TAPI support using: Apple TAPI version 17.0.0 (tapi-1700.0.3.5)
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake:56 (cmake_check_compiler_flag)"
+      - "CMakeLists.txt:18 (check_c_compiler_flag)"
+      - "CMakeLists.txt:25 (add_c_flag_if_supported)"
+    checks:
+      - "Performing Test HAVE__Wall"
+    directories:
+      source: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-XseDB9"
+      binary: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-XseDB9"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk"
+    buildResult:
+      variable: "HAVE__Wall"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-XseDB9'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_0e095/fast
+        /Applications/Xcode.app/Contents/Developer/usr/bin/make  -f CMakeFiles/cmTC_0e095.dir/build.make CMakeFiles/cmTC_0e095.dir/build
+        Building C object CMakeFiles/cmTC_0e095.dir/src.c.o
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -DHAVE__Wall  -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk   -Wall -MD -MT CMakeFiles/cmTC_0e095.dir/src.c.o -MF CMakeFiles/cmTC_0e095.dir/src.c.o.d -o CMakeFiles/cmTC_0e095.dir/src.c.o -c /Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-XseDB9/src.c
+        Linking C executable cmTC_0e095
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0e095.dir/link.txt --verbose=1
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc  -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_0e095.dir/src.c.o -o cmTC_0e095
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake:56 (cmake_check_compiler_flag)"
+      - "CMakeLists.txt:18 (check_c_compiler_flag)"
+      - "CMakeLists.txt:26 (add_c_flag_if_supported)"
+    checks:
+      - "Performing Test HAVE__Wextra"
+    directories:
+      source: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-vqrFtK"
+      binary: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-vqrFtK"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk"
+    buildResult:
+      variable: "HAVE__Wextra"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-vqrFtK'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_cf251/fast
+        /Applications/Xcode.app/Contents/Developer/usr/bin/make  -f CMakeFiles/cmTC_cf251.dir/build.make CMakeFiles/cmTC_cf251.dir/build
+        Building C object CMakeFiles/cmTC_cf251.dir/src.c.o
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -DHAVE__Wextra  -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk   -Wextra -MD -MT CMakeFiles/cmTC_cf251.dir/src.c.o -MF CMakeFiles/cmTC_cf251.dir/src.c.o.d -o CMakeFiles/cmTC_cf251.dir/src.c.o -c /Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-vqrFtK/src.c
+        Linking C executable cmTC_cf251
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_cf251.dir/link.txt --verbose=1
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc  -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_cf251.dir/src.c.o -o cmTC_cf251
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake:56 (cmake_check_compiler_flag)"
+      - "CMakeLists.txt:18 (check_c_compiler_flag)"
+      - "CMakeLists.txt:27 (add_c_flag_if_supported)"
+    checks:
+      - "Performing Test HAVE__Wpedantic"
+    directories:
+      source: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-HgTSse"
+      binary: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-HgTSse"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk"
+    buildResult:
+      variable: "HAVE__Wpedantic"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-HgTSse'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_69d1b/fast
+        /Applications/Xcode.app/Contents/Developer/usr/bin/make  -f CMakeFiles/cmTC_69d1b.dir/build.make CMakeFiles/cmTC_69d1b.dir/build
+        Building C object CMakeFiles/cmTC_69d1b.dir/src.c.o
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -DHAVE__Wpedantic  -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk   -Wpedantic -MD -MT CMakeFiles/cmTC_69d1b.dir/src.c.o -MF CMakeFiles/cmTC_69d1b.dir/src.c.o.d -o CMakeFiles/cmTC_69d1b.dir/src.c.o -c /Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-HgTSse/src.c
+        Linking C executable cmTC_69d1b
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_69d1b.dir/link.txt --verbose=1
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc  -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_69d1b.dir/src.c.o -o cmTC_69d1b
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake:56 (cmake_check_compiler_flag)"
+      - "CMakeLists.txt:18 (check_c_compiler_flag)"
+      - "CMakeLists.txt:28 (add_c_flag_if_supported)"
+    checks:
+      - "Performing Test HAVE__Wconversion"
+    directories:
+      source: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-4czaVt"
+      binary: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-4czaVt"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk"
+    buildResult:
+      variable: "HAVE__Wconversion"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-4czaVt'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_39de7/fast
+        /Applications/Xcode.app/Contents/Developer/usr/bin/make  -f CMakeFiles/cmTC_39de7.dir/build.make CMakeFiles/cmTC_39de7.dir/build
+        Building C object CMakeFiles/cmTC_39de7.dir/src.c.o
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -DHAVE__Wconversion  -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk   -Wconversion -MD -MT CMakeFiles/cmTC_39de7.dir/src.c.o -MF CMakeFiles/cmTC_39de7.dir/src.c.o.d -o CMakeFiles/cmTC_39de7.dir/src.c.o -c /Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-4czaVt/src.c
+        Linking C executable cmTC_39de7
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_39de7.dir/link.txt --verbose=1
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc  -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_39de7.dir/src.c.o -o cmTC_39de7
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake:56 (cmake_check_compiler_flag)"
+      - "CMakeLists.txt:18 (check_c_compiler_flag)"
+      - "CMakeLists.txt:29 (add_c_flag_if_supported)"
+    checks:
+      - "Performing Test HAVE__Wshadow"
+    directories:
+      source: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-tGiiZ2"
+      binary: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-tGiiZ2"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk"
+    buildResult:
+      variable: "HAVE__Wshadow"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-tGiiZ2'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_8d2ec/fast
+        /Applications/Xcode.app/Contents/Developer/usr/bin/make  -f CMakeFiles/cmTC_8d2ec.dir/build.make CMakeFiles/cmTC_8d2ec.dir/build
+        Building C object CMakeFiles/cmTC_8d2ec.dir/src.c.o
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -DHAVE__Wshadow  -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk   -Wshadow -MD -MT CMakeFiles/cmTC_8d2ec.dir/src.c.o -MF CMakeFiles/cmTC_8d2ec.dir/src.c.o.d -o CMakeFiles/cmTC_8d2ec.dir/src.c.o -c /Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-tGiiZ2/src.c
+        Linking C executable cmTC_8d2ec
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8d2ec.dir/link.txt --verbose=1
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc  -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_8d2ec.dir/src.c.o -o cmTC_8d2ec
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake:56 (cmake_check_compiler_flag)"
+      - "CMakeLists.txt:18 (check_c_compiler_flag)"
+      - "CMakeLists.txt:30 (add_c_flag_if_supported)"
+    checks:
+      - "Performing Test HAVE__Wdouble_promotion"
+    directories:
+      source: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-cv01Wj"
+      binary: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-cv01Wj"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk"
+    buildResult:
+      variable: "HAVE__Wdouble_promotion"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-cv01Wj'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_6164e/fast
+        /Applications/Xcode.app/Contents/Developer/usr/bin/make  -f CMakeFiles/cmTC_6164e.dir/build.make CMakeFiles/cmTC_6164e.dir/build
+        Building C object CMakeFiles/cmTC_6164e.dir/src.c.o
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -DHAVE__Wdouble_promotion  -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk   -Wdouble-promotion -MD -MT CMakeFiles/cmTC_6164e.dir/src.c.o -MF CMakeFiles/cmTC_6164e.dir/src.c.o.d -o CMakeFiles/cmTC_6164e.dir/src.c.o -c /Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-cv01Wj/src.c
+        Linking C executable cmTC_6164e
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_6164e.dir/link.txt --verbose=1
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc  -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_6164e.dir/src.c.o -o cmTC_6164e
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake:56 (cmake_check_compiler_flag)"
+      - "CMakeLists.txt:18 (check_c_compiler_flag)"
+      - "CMakeLists.txt:44 (add_c_flag_if_supported)"
+    checks:
+      - "Performing Test HAVE__O0"
+    directories:
+      source: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-g09M6f"
+      binary: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-g09M6f"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk"
+    buildResult:
+      variable: "HAVE__O0"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-g09M6f'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_f5a31/fast
+        /Applications/Xcode.app/Contents/Developer/usr/bin/make  -f CMakeFiles/cmTC_f5a31.dir/build.make CMakeFiles/cmTC_f5a31.dir/build
+        Building C object CMakeFiles/cmTC_f5a31.dir/src.c.o
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -DHAVE__O0  -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk   -O0 -MD -MT CMakeFiles/cmTC_f5a31.dir/src.c.o -MF CMakeFiles/cmTC_f5a31.dir/src.c.o.d -o CMakeFiles/cmTC_f5a31.dir/src.c.o -c /Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-g09M6f/src.c
+        Linking C executable cmTC_f5a31
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_f5a31.dir/link.txt --verbose=1
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc  -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_f5a31.dir/src.c.o -o cmTC_f5a31
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake:56 (cmake_check_compiler_flag)"
+      - "CMakeLists.txt:18 (check_c_compiler_flag)"
+      - "CMakeLists.txt:45 (add_c_flag_if_supported)"
+    checks:
+      - "Performing Test HAVE__g"
+    directories:
+      source: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-62LCBq"
+      binary: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-62LCBq"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk"
+    buildResult:
+      variable: "HAVE__g"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-62LCBq'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_46c98/fast
+        /Applications/Xcode.app/Contents/Developer/usr/bin/make  -f CMakeFiles/cmTC_46c98.dir/build.make CMakeFiles/cmTC_46c98.dir/build
+        Building C object CMakeFiles/cmTC_46c98.dir/src.c.o
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -DHAVE__g  -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk   -g -MD -MT CMakeFiles/cmTC_46c98.dir/src.c.o -MF CMakeFiles/cmTC_46c98.dir/src.c.o.d -o CMakeFiles/cmTC_46c98.dir/src.c.o -c /Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-62LCBq/src.c
+        Linking C executable cmTC_46c98
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_46c98.dir/link.txt --verbose=1
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc  -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_46c98.dir/src.c.o -o cmTC_46c98
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake:56 (cmake_check_compiler_flag)"
+      - "CMakeLists.txt:18 (check_c_compiler_flag)"
+      - "CMakeLists.txt:46 (add_c_flag_if_supported)"
+    checks:
+      - "Performing Test HAVE__fno_omit_frame_pointer"
+    directories:
+      source: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-Ykde3F"
+      binary: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-Ykde3F"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk"
+    buildResult:
+      variable: "HAVE__fno_omit_frame_pointer"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-Ykde3F'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_ef8c1/fast
+        /Applications/Xcode.app/Contents/Developer/usr/bin/make  -f CMakeFiles/cmTC_ef8c1.dir/build.make CMakeFiles/cmTC_ef8c1.dir/build
+        Building C object CMakeFiles/cmTC_ef8c1.dir/src.c.o
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -DHAVE__fno_omit_frame_pointer  -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk   -fno-omit-frame-pointer -MD -MT CMakeFiles/cmTC_ef8c1.dir/src.c.o -MF CMakeFiles/cmTC_ef8c1.dir/src.c.o.d -o CMakeFiles/cmTC_ef8c1.dir/src.c.o -c /Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-Ykde3F/src.c
+        Linking C executable cmTC_ef8c1
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ef8c1.dir/link.txt --verbose=1
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc  -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_ef8c1.dir/src.c.o -o cmTC_ef8c1
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/opt/homebrew/share/cmake/Modules/CheckCCompilerFlag.cmake:56 (cmake_check_compiler_flag)"
+      - "CMakeLists.txt:49 (check_c_compiler_flag)"
+    checks:
+      - "Performing Test HAVE_ASAN"
+    directories:
+      source: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-FigWr4"
+      binary: "/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-FigWr4"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk"
+    buildResult:
+      variable: "HAVE_ASAN"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-FigWr4'
+        
+        Run Build Command(s): /opt/homebrew/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_ce5f2/fast
+        /Applications/Xcode.app/Contents/Developer/usr/bin/make  -f CMakeFiles/cmTC_ce5f2.dir/build.make CMakeFiles/cmTC_ce5f2.dir/build
+        Building C object CMakeFiles/cmTC_ce5f2.dir/src.c.o
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc -DHAVE_ASAN  -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk   -fsanitize=address -MD -MT CMakeFiles/cmTC_ce5f2.dir/src.c.o -MF CMakeFiles/cmTC_ce5f2.dir/src.c.o.d -o CMakeFiles/cmTC_ce5f2.dir/src.c.o -c /Users/drcrocs22/Developer/Projects/systems/networking_project/build/CMakeFiles/CMakeScratch/TryCompile-FigWr4/src.c
+        Linking C executable cmTC_ce5f2
+        /opt/homebrew/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ce5f2.dir/link.txt --verbose=1
+        Undefined symbols for architecture arm64:
+          "___asan_init", referenced from:
+              _asan.module_ctor in src.c.o
+          "___asan_version_mismatch_check_apple_clang_1700", referenced from:
+              _asan.module_ctor in src.c.o
+        ld: symbol(s) not found for architecture arm64
+        cc: error: linker command failed with exit code 1 (use -v to see invocation)
+        /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc  -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/cmTC_ce5f2.dir/src.c.o -o cmTC_ce5f2
+        make[1]: *** [cmTC_ce5f2] Error 1
+        make: *** [cmTC_ce5f2/fast] Error 2
+        
+      exitCode: 2
+...
