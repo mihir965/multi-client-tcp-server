@@ -1,8 +1,14 @@
 [
 {
-  "directory": "/Users/drcrocs22/Developer/Projects/systems/networking_project/build",
-  "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc   -g -std=gnu11 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Wdouble-promotion -O0 -g -fno-omit-frame-pointer -o CMakeFiles/server.dir/server.c.o -c /Users/drcrocs22/Developer/Projects/systems/networking_project/server.c",
-  "file": "/Users/drcrocs22/Developer/Projects/systems/networking_project/server.c",
+  "directory": "/common/home/mak575/Documents/Developer/multi-client-tcp-server/build",
+  "command": "/usr/bin/cc   -g -std=gnu11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Wdouble-promotion -O0 -g -fno-omit-frame-pointer -o CMakeFiles/server.dir/server.c.o -c /common/home/mak575/Documents/Developer/multi-client-tcp-server/server.c",
+  "file": "/common/home/mak575/Documents/Developer/multi-client-tcp-server/server.c",
   "output": "CMakeFiles/server.dir/server.c.o"
+},
+{
+  "directory": "/common/home/mak575/Documents/Developer/multi-client-tcp-server/build",
+  "command": "/usr/bin/cc   -g -std=gnu11 -o CMakeFiles/epoll.dir/server_epoll.c.o -c /common/home/mak575/Documents/Developer/multi-client-tcp-server/server_epoll.c",
+  "file": "/common/home/mak575/Documents/Developer/multi-client-tcp-server/server_epoll.c",
+  "output": "CMakeFiles/epoll.dir/server_epoll.c.o"
 }
 ]

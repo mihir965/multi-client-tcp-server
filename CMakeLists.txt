@@ -8,6 +8,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(server server.c)
+add_executable(epoll server_epoll.c)
 
 # --- Warnings (applied to all build types) ---
 include(CheckCCompilerFlag)

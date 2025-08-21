@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/Users/drcrocs22/Developer/Projects/systems/networking_project/main.c" "CMakeFiles/main.dir/main.c.o" "gcc" "CMakeFiles/main.dir/main.c.o.d"
+  "/common/home/mak575/Documents/Developer/multi-client-tcp-server/server_epoll.c" "CMakeFiles/epoll.dir/server_epoll.c.o" "gcc" "CMakeFiles/epoll.dir/server_epoll.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.
