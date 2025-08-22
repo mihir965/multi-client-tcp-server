@@ -1,4 +1,4 @@
-/common/home/mak575/Documents/Developer/multi-client-tcp-server/build/CMakeFiles/server.dir
-/common/home/mak575/Documents/Developer/multi-client-tcp-server/build/CMakeFiles/epoll.dir
-/common/home/mak575/Documents/Developer/multi-client-tcp-server/build/CMakeFiles/edit_cache.dir
-/common/home/mak575/Documents/Developer/multi-client-tcp-server/build/CMakeFiles/rebuild_cache.dir
+/home/dr_crocs_22/projects/concurrent_server/build/CMakeFiles/server.dir
+/home/dr_crocs_22/projects/concurrent_server/build/CMakeFiles/epoll.dir
+/home/dr_crocs_22/projects/concurrent_server/build/CMakeFiles/edit_cache.dir
+/home/dr_crocs_22/projects/concurrent_server/build/CMakeFiles/rebuild_cache.dir
