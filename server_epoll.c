@@ -8,6 +8,7 @@
 #include <netinet/in.h>
 #include <signal.h>
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -33,6 +34,9 @@ typedef struct {
   uint8_t sendbuf[SENDBUF_SIZE];
   int sendbuf_end;
   int sendptr;
+
+  char msgbuf[2048];
+  size_t msglen;
 } peer_state_t;
 
 typedef struct {
@@ -75,7 +79,30 @@ fd_status_t on_peer_connected(int sock_fd, const struct sockaddr_in *peer_addr,
   return fd_status_W;
 }
 
-fd_status_t on_peer_ready_recv(int sock_fd) {
+/*
+ * This is a helper function to modify the interest of a filedescriptor so that
+ * messages are broadcasted
+ */
+static inline void mod_interest(int epoll_fd, int fd, bool want_read,
+                                bool want_write) {
+  struct epoll_event ev = {0};
+  ev.data.fd = fd;
+  if (want_read)
+    ev.events |= EPOLLIN;
+  if (want_write)
+    ev.events |= EPOLLOUT;
+  if (ev.events == 0) {
+    /*
+     * The peer has disconnected
+     */
+    epoll_ctl(epoll_fd, EPOLL_CTL_DEL, fd, NULL);
+    close(fd);
+  } else {
+    epoll_ctl(epoll_fd, EPOLL_CTL_MOD, fd, &ev);
+  }
+}
+
+fd_status_t on_peer_ready_recv(int sock_fd, int epoll_fd) {
   assert(sock_fd < MAXFDS);
   peer_state_t *peerstate = &global_state[sock_fd];
 
@@ -109,6 +136,7 @@ fd_status_t on_peer_ready_recv(int sock_fd) {
     }
   }
   bool ready_to_send = false;
+  char *msg = "";
   for (int i = 0; i < nbytes; i++) {
     switch (peerstate->state) {
     case INITIAL_ACK:
@@ -117,14 +145,38 @@ fd_status_t on_peer_ready_recv(int sock_fd) {
     case WAIT_FOR_MSG:
       if (buf[i] == '^') {
         peerstate->state = IN_MSG;
+        peerstate->msglen = 0;
       }
       break;
     case IN_MSG:
       if (buf[i] == '$') {
         peerstate->state = WAIT_FOR_MSG;
+        for (int fd = 0; fd < MAXFDS; fd++) {
+          if (fd == sock_fd)
+            continue;
+          peer_state_t *other = &global_state[fd];
+          bool was_empty = (other->sendptr >= other->sendbuf_end);
+          if (other->state == INITIAL_ACK)
+            continue;
+          if (other->sendbuf_end + other->msglen < SENDBUF_SIZE) {
+            memcpy(&other->sendbuf[other->sendbuf_end], peerstate->msgbuf,
+                   peerstate->msglen);
+            other->sendbuf_end += peerstate->msglen;
+          }
+          if (was_empty) {
+            mod_interest(epoll_fd, fd, true, true);
+          }
+
+          /*
+           * We append the message into the other's send buffer
+           */
+        }
       } else {
         assert(peerstate->sendbuf_end < SENDBUF_SIZE);
-        peerstate->sendbuf[peerstate->sendbuf_end++] = buf[i] + 1;
+        // peerstate->sendbuf[peerstate->sendbuf_end++] = buf[i];
+        if (peerstate->msglen < sizeof(peerstate->msgbuf)) {
+          peerstate->msgbuf[peerstate->msglen++] = (char)buf[i];
+        }
         ready_to_send = true;
       }
       break;
@@ -267,6 +319,8 @@ int main(void) {
     exit(1);
   }
 
+  puts("epollserver: waiting for connections ...\n");
+
   while (1) {
     int nready = epoll_wait(epoll_fd, events, MAXFDS, -1);
     for (int i = 0; i < nready; i++) {
@@ -277,6 +331,7 @@ int main(void) {
 
       if (events[i].data.fd == listener) {
         // This means that a new peer is connecting
+        printf("New peer is connecting...\n");
         struct sockaddr_in peer_addr;
         socklen_t peer_addr_len = sizeof peer_addr;
         int newsockfd =
@@ -318,7 +373,7 @@ int main(void) {
         if (events[i].events & EPOLLIN) {
           // Reading
           int fd = events[i].data.fd;
-          fd_status_t status = on_peer_ready_recv(fd);
+          fd_status_t status = on_peer_ready_recv(fd, epoll_fd);
           struct epoll_event event = {0};
           event.data.fd = fd;
           if (status.want_read) {
@@ -342,6 +397,7 @@ int main(void) {
           /*
            * Ready for writing
            */
+          // printf("Now we will send to fd\n");
           int fd = events[i].data.fd;
           fd_status_t status = on_peer_ready_send(fd);
           struct epoll_event event = {0};
