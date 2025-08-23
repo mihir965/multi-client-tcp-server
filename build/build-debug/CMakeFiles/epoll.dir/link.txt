@@ -1,1 +1,0 @@
-/usr/bin/cc -g CMakeFiles/epoll.dir/server_epoll.c.o -o epoll 
