@@ -1,0 +1,4 @@
+/home/dr_crocs_22/projects/concurrent_server/build/build-debug/CMakeFiles/server.dir
+/home/dr_crocs_22/projects/concurrent_server/build/build-debug/CMakeFiles/epoll.dir
+/home/dr_crocs_22/projects/concurrent_server/build/build-debug/CMakeFiles/edit_cache.dir
+/home/dr_crocs_22/projects/concurrent_server/build/build-debug/CMakeFiles/rebuild_cache.dir
