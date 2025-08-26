@@ -1,0 +1,5 @@
+=== loadgen summary ===
+publishers=0 subscribers=1000 rate_per_pub=0 rps duration=30s
+sent_total=0  (~0.0 msg/s)  pub_errors=0
+recv_total=0  sub_errors=0
+latency_ms n=0 (no timestamp lines received)

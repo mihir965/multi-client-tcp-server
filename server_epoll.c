@@ -73,17 +73,31 @@ static void *metrics_thread(void *_) {
   int s = socket(AF_INET, SOCK_STREAM, 0);
   int yes = 1;
   setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof(yes));
-  struct sockaddr_in a = {.sin_family = AF_INET,
-                          .sin_port = htons(9102),
-                          .sin_addr.s_addr = htonl(INADDR_LOOPBACK)};
-  bind(s, (struct sockaddr *)&a, sizeof(a));
-  listen(s, 16);
+
+  struct sockaddr_in a = {0};
+  a.sin_family = AF_INET;
+  a.sin_port = htons(9102);
+  a.sin_addr.s_addr = htonl(INADDR_ANY); // <— was INADDR_LOOPBACK
+
+  if (bind(s, (struct sockaddr *)&a, sizeof(a)) < 0) {
+    perror("metrics bind");
+    return NULL;
+  }
+  if (listen(s, 16) < 0) {
+    perror("metrics listen");
+    return NULL;
+  }
+
   for (;;) {
     int c = accept(s, NULL, NULL);
     if (c < 0)
       continue;
 
-    // build metrics into a buffer
+    // Optional: tiny log so you know it’s being hit
+    // fprintf(stderr, "metrics: scrape accepted\n");
+
+    const char hdr[] = "HTTP/1.1 200 OK\r\nContent-Type: text/plain; "
+                       "version=0.0.4\r\nConnection: close\r\n\r\n";
     char out[32 * 1024];
     size_t n = 0;
 #define W(...) n += (size_t)snprintf(out + n, sizeof(out) - n, __VA_ARGS__)
@@ -100,14 +114,10 @@ static void *metrics_thread(void *_) {
     W("# TYPE messages_total counter\nmessages_total %llu\n",
       (unsigned long long)messages_total);
 
-    // histogram exposition
-    const char hdr[] = "HTTP/1.1 200 OK\r\nContent-Type: text/plain; "
-                       "version=0.0.4\r\nConnection: close\r\n\r\n";
     send(c, hdr, strlen(hdr), 0);
     send(c, out, n, 0);
     close(c);
   }
-  return NULL;
 }
 
 #define PORT "8080"
@@ -250,7 +260,6 @@ fd_status_t on_peer_ready_recv(int sock_fd, int epoll_fd) {
      */
     printf("Peer %d disconnected from the server", sock_fd);
     LOG_INFO("conn_close", "fd=%d reason=eof", sock_fd);
-    dropped_clients_total++;
     disconnect_peer(epoll_fd, sock_fd, "eof");
     return fd_status_NORW;
   } else if (nbytes < 0) {
@@ -493,11 +502,12 @@ int main(void) {
     exit(1);
   }
 
-  puts("epollserver: waiting for connectionssss ...\n");
+  puts("epollserver: waiting for connections ...\n");
 
   while (1) {
     int nready = epoll_wait(epoll_fd, events, MAXFDS, -1);
     for (int i = 0; i < nready; i++) {
+
       if (events[i].events & EPOLLERR) {
         if (events[i].data.fd == listener) {
           perror("Fatal error, the listener is returning EPOLLERR");
@@ -505,12 +515,29 @@ int main(void) {
           close(epoll_fd);
           exit(1);
         } else {
-          disconnect_peer(epoll_fd, events[i].data.fd, "epoll-error");
-          /*
-           * This is also an instance of dropping a client
-           */
-          dropped_clients_total++;
-          continue;
+          uint32_t ev = events[i].events;
+          int fd = events[i].data.fd;
+
+          if (ev & (EPOLLHUP | EPOLLRDHUP)) {
+            disconnect_peer(epoll_fd, fd, "peer-closed");
+            continue;
+          }
+
+          if (ev & EPOLLERR) {
+            int soerr = 0;
+            socklen_t slen = sizeof soerr;
+            if (getsockopt(fd, SOL_SOCKET, SO_ERROR, &soerr, &slen) == 0) {
+              /*
+               * Classify but don't bump dropped clients total for peer errors
+               */
+              disconnect_peer(epoll_fd, fd,
+                              (soerr == ECONNRESET) ? "peer-reset"
+                                                    : "io-error");
+            } else {
+              disconnect_peer(epoll_fd, fd, "epollerr");
+            }
+            continue;
+          }
         }
       }
 

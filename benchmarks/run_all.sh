@@ -54,9 +54,13 @@ done
 
 scrape() {
   {
-    echo
-    echo "# $(date)"
-    curl -fsS http://127.0.0.1:9102/metrics || echo "METRICS_FETCH_FAILED"
+    echo; echo "# $(date)"
+    ok=0
+    for t in {1..10}; do
+      if curl -fsS http://127.0.0.1:9102/metrics; then ok=1; break; fi
+      sleep 0.1
+    done
+    [[ $ok -eq 1 ]] || echo "METRICS_FETCH_FAILED"
   } | tee -a "$RUN_DIR/metrics.txt" >/dev/null
 }
 
