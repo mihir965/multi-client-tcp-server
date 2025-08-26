@@ -2,11 +2,15 @@
 #include <asm-generic/errno.h>
 #include <asm-generic/socket.h>
 #include <assert.h>
+#include <bits/pthreadtypes.h>
+#include <bits/time.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <netdb.h>
 #include <netinet/in.h>
+#include <pthread.h>
 #include <signal.h>
+#include <stdarg.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -26,6 +30,8 @@ static uint64_t connections_current, connections_total;
 static uint64_t bytes_in_total, bytes_out_total;
 static uint64_t dropped_clients_total, messages_total;
 
+static int LOG_LEVEL = 1; // 0=error, 1=warn,2=info,3=debug
+
 static void dump_metrics(int _sig) {
   fprintf(stderr,
           "metrics connections_current=%llu connections_total=%llu "
@@ -39,9 +45,75 @@ static void dump_metrics(int _sig) {
   exit(0);
 }
 
+static inline void log_kv(const char *level, int lvl, const char *event,
+                          const char *fmt, ...) {
+  if (lvl > LOG_LEVEL)
+    return;
+  struct timespec ts;
+  clock_gettime(CLOCK_REALTIME, &ts);
+  char buf[64];
+  struct tm tm;
+  localtime_r(&ts.tv_sec, &tm);
+  strftime(buf, sizeof buf, "%Y-%m-%dT%H:%M:%S", &tm);
+  fprintf(stderr, "ts=%s.%03ld level=%s event=%s", buf, ts.tv_nsec / 1000000,
+          level, event);
+  va_list ap;
+  va_start(ap, fmt);
+  vfprintf(stderr, fmt, ap);
+  va_end(ap);
+  fputc('\n', stderr);
+}
+
+#define LOG_ERR(ev, fmt, ...) log_kv("error", 0, ev, fmt, ##__VA_ARGS__)
+#define LOG_WARN(ev, fmt, ...) log_kv("warn", 1, ev, fmt, ##__VA_ARGS__)
+#define LOG_INFO(ev, fmt, ...) log_kv("info", 2, ev, fmt, ##__VA_ARGS__)
+#define LOG_DBG(ev, fmt, ...) log_kv("debug", 3, ev, fmt, ##__VA_ARGS__)
+
+static void *metrics_thread(void *_) {
+  int s = socket(AF_INET, SOCK_STREAM, 0);
+  int yes = 1;
+  setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &yes, sizeof(yes));
+  struct sockaddr_in a = {.sin_family = AF_INET,
+                          .sin_port = htons(9102),
+                          .sin_addr.s_addr = htonl(INADDR_LOOPBACK)};
+  bind(s, (struct sockaddr *)&a, sizeof(a));
+  listen(s, 16);
+  for (;;) {
+    int c = accept(s, NULL, NULL);
+    if (c < 0)
+      continue;
+
+    // build metrics into a buffer
+    char out[32 * 1024];
+    size_t n = 0;
+#define W(...) n += (size_t)snprintf(out + n, sizeof(out) - n, __VA_ARGS__)
+    W("# TYPE connections_current gauge\nconnections_current %llu\n",
+      (unsigned long long)connections_current);
+    W("# TYPE connections_total counter\nconnections_total %llu\n",
+      (unsigned long long)connections_total);
+    W("# TYPE bytes_in_total counter\nbytes_in_total %llu\n",
+      (unsigned long long)bytes_in_total);
+    W("# TYPE bytes_out_total counter\nbytes_out_total %llu\n",
+      (unsigned long long)bytes_out_total);
+    W("# TYPE dropped_clients_total counter\ndropped_clients_total %llu\n",
+      (unsigned long long)dropped_clients_total);
+    W("# TYPE messages_total counter\nmessages_total %llu\n",
+      (unsigned long long)messages_total);
+
+    // histogram exposition
+    const char hdr[] = "HTTP/1.1 200 OK\r\nContent-Type: text/plain; "
+                       "version=0.0.4\r\nConnection: close\r\n\r\n";
+    send(c, hdr, strlen(hdr), 0);
+    send(c, out, n, 0);
+    close(c);
+  }
+  return NULL;
+}
+
 #define PORT "8080"
 #define MAXFDS (16 * 1024)
-#define SENDBUF_SIZE 1024 // This is the buffer size that we will use for sending messages and
+#define SENDBUF_SIZE                                                           \
+  1024 // This is the buffer size that we will use for sending messages and
        // broadcasts
 
 typedef enum { INITIAL_ACK, WAIT_FOR_MSG, IN_MSG } ProcessingState;
@@ -102,6 +174,8 @@ fd_status_t on_peer_connected(int sock_fd, const struct sockaddr_in *peer_addr,
 
   printf("Peer got connected on %d\n", sock_fd);
 
+  LOG_INFO("listener_ready", "addr=0.0.0.0 port=%s backlog=%d", "8080", 128);
+
   /*
    * Set the bit set of the fd
    */
@@ -109,37 +183,17 @@ fd_status_t on_peer_connected(int sock_fd, const struct sockaddr_in *peer_addr,
   connections_current++;
   connections_total++;
 
+  LOG_INFO("conn_open", "fd=%d state=INITIAL_ACK connections_current=%llu",
+           sock_fd, (unsigned long long)connections_current);
+
   // Signal that this socket is ready for writing now.
   return fd_status_W;
 }
 
-/*
- * This is a helper function to modify the interest of a filedescriptor so that
- * messages are broadcasted
- */
-static inline void mod_interest(int epoll_fd, int fd, bool want_read,
-                                bool want_write) {
-  struct epoll_event ev = {0};
-  ev.data.fd = fd;
-  if (want_read)
-    ev.events |= EPOLLIN;
-  if (want_write)
-    ev.events |= EPOLLOUT;
-  if (ev.events == 0) {
-    /*
-     * The peer has disconnected
-     */
-    epoll_ctl(epoll_fd, EPOLL_CTL_DEL, fd, NULL);
-    close(fd);
-    connections_current--;
-    active[fd] = false;
-  } else {
-    epoll_ctl(epoll_fd, EPOLL_CTL_MOD, fd, &ev);
-  }
-}
-
 static void disconnect_peer(int epoll_fd, int fd, const char *reason) {
   if (fd < 0 || fd >= MAXFDS)
+    return;
+  if (!active[fd])
     return;
   fprintf(stderr, "disc fd=%d reason=%s\n", fd, reason ? reason : "unknown");
 
@@ -153,6 +207,25 @@ static void disconnect_peer(int epoll_fd, int fd, const char *reason) {
   active[fd] = false;
 }
 
+/*
+ * This is a helper function to modify the interest of a filedescriptor so that
+ * messages are broadcasted
+ */
+static inline void mod_interest(int epoll_fd, int fd, bool want_read,
+                                bool want_write) {
+  if (!want_read && !want_write) {
+    disconnect_peer(epoll_fd, fd, "no-interest");
+    return;
+  }
+  struct epoll_event ev = {0};
+  ev.data.fd = fd;
+  if (want_read)
+    ev.events |= EPOLLIN;
+  if (want_write)
+    ev.events |= EPOLLOUT;
+  epoll_ctl(epoll_fd, EPOLL_CTL_MOD, fd, &ev);
+}
+
 fd_status_t on_peer_ready_recv(int sock_fd, int epoll_fd) {
   assert(sock_fd < MAXFDS);
   peer_state_t *peerstate = &global_state[sock_fd];
@@ -164,6 +237,7 @@ fd_status_t on_peer_ready_recv(int sock_fd, int epoll_fd) {
      * to receive. ALso, wait until all data staged for sending is sent to
      * receive more data
      */
+    LOG_DBG("recv_blocked", "fd=%d reason=pending_send", sock_fd);
     return fd_status_W;
   }
 
@@ -175,8 +249,9 @@ fd_status_t on_peer_ready_recv(int sock_fd, int epoll_fd) {
      * The peer disconnected
      */
     printf("Peer %d disconnected from the server", sock_fd);
+    LOG_INFO("conn_close", "fd=%d reason=eof", sock_fd);
+    dropped_clients_total++;
     disconnect_peer(epoll_fd, sock_fd, "eof");
-    connections_current--;
     return fd_status_NORW;
   } else if (nbytes < 0) {
     if (errno == EAGAIN || errno == EWOULDBLOCK) {
@@ -189,6 +264,7 @@ fd_status_t on_peer_ready_recv(int sock_fd, int epoll_fd) {
        * Let's not close the server, but rather just disconnect the client
        */
       perror("recv\n");
+      LOG_WARN("recv_error", "fd=%d msg=%s", sock_fd, errno, strerror(errno));
       disconnect_peer(epoll_fd, sock_fd, "Recv Error");
       return fd_status_NORW;
     }
@@ -196,7 +272,7 @@ fd_status_t on_peer_ready_recv(int sock_fd, int epoll_fd) {
   /*
    * Add the nbytes to the metrics
    */
-  bytes_in_total += nbytes;
+  bytes_in_total += (uint64_t)nbytes;
   bool ready_to_send = false;
   for (int i = 0; i < nbytes; i++) {
     switch (peerstate->state) {
@@ -207,6 +283,7 @@ fd_status_t on_peer_ready_recv(int sock_fd, int epoll_fd) {
       if (buf[i] == '^') {
         peerstate->state = IN_MSG;
         peerstate->msglen = 0;
+        LOG_DBG("msg_start", "fd=%d", sock_fd);
       }
       break;
     case IN_MSG:
@@ -237,8 +314,12 @@ fd_status_t on_peer_ready_recv(int sock_fd, int epoll_fd) {
             /*
              * This is the backpressure policy
              */
-              fprintf(stderr, "disc: %d is attempting to send too long messages...dropping\n", sock_fd);
-            disconnect_peer(epoll_fd, sock_fd, "backpressure");
+            fprintf(
+                stderr,
+                "disc: %d is attempting to send too long messages...dropping\n",
+                sock_fd);
+            LOG_WARN("drop_backpressure", "to_fd=%d from=%d", fd, sock_fd);
+            disconnect_peer(epoll_fd, fd, "backpressure");
             dropped_clients_total++;
             return fd_status_NORW;
           }
@@ -289,6 +370,8 @@ fd_status_t on_peer_ready_send(int sock_fd, int epoll_fd) {
   }
   if (nsent < sendlen) {
     peerstate->sendptr += nsent;
+    LOG_DBG("send_partial", "fd=%d nsent=%d remaining=%d", sock_fd, nsent,
+            (peerstate->sendbuf_end - (peerstate->sendptr + nsent)));
     return fd_status_W;
   } else {
     /*
@@ -357,6 +440,8 @@ static int get_listener_socket(void) {
     return -1;
   }
 
+  LOG_INFO("listener_read", "addr=0.0.0.0 port=%s backlog=%d", "8080", 128);
+
   return listener;
 }
 
@@ -364,9 +449,14 @@ int main(void) {
   signal(SIGPIPE, SIG_IGN);
   signal(SIGINT, dump_metrics);
 
+  pthread_t th;
+  pthread_create(&th, NULL, metrics_thread, NULL);
+  pthread_detach(th);
+
   int listener = get_listener_socket();
   if (listener == -1) {
     fprintf(stderr, "error getting listening socket\n");
+    return -1;
   }
 
   if (set_nonblocking(listener) == -1) {
@@ -385,6 +475,8 @@ int main(void) {
     perror("epoll_create1");
     exit(1);
   }
+
+  LOG_INFO("epoll_ready", "epoll_fd=%d", epoll_fd);
 
   struct epoll_event accept_event;
   accept_event.data.fd = listener;
@@ -435,6 +527,7 @@ int main(void) {
             // Can happen due to a non blocking socket
             printf("accept returned EAGAIN or EWOULDBLOCK");
           } else {
+            LOG_ERR("accept_error", "errno=%d msg=%s", errno, strerror(errno));
             perror("accept");
             exit(1);
           }
@@ -488,9 +581,8 @@ int main(void) {
           }
           if (event.events == 0) {
             printf("socket %d closing\n", fd);
-            if (epoll_ctl(epoll_fd, EPOLL_CTL_DEL, fd, NULL) < 0) {
-              disconnect_peer(epoll_fd, fd, "EPOLL_CTL_DEL");
-            }
+            disconnect_peer(epoll_fd, fd, "no-interest");
+            continue;
           } else if (epoll_ctl(epoll_fd, EPOLL_CTL_MOD, fd, &event) < 0) {
             perror("epoll_ct EPOLL_CTL_MOD");
             exit(1);
@@ -512,9 +604,8 @@ int main(void) {
           }
           if (event.events == 0) {
             printf("socket %d closing\n", fd);
-            if (epoll_ctl(epoll_fd, EPOLL_CTL_DEL, fd, NULL) < 0) {
-              disconnect_peer(epoll_fd, fd, "EPOLL_CTL_DEL");
-            }
+            disconnect_peer(epoll_fd, fd, "no-interest");
+            continue;
           } else if (epoll_ctl(epoll_fd, EPOLL_CTL_MOD, fd, &event) < 0) {
             perror("epoll_ctl EPOLL_CTL_MOD");
             exit(1);
