@@ -20,8 +20,9 @@ CMAKE_ADDR2LINE:FILEPATH=/usr/bin/addr2line
 //Path to a program.
 CMAKE_AR:FILEPATH=/usr/bin/ar
 
-//Build type
-CMAKE_BUILD_TYPE:STRING=Debug
+//Choose the type of build, options are: None Debug Release RelWithDebInfo
+// MinSizeRel ...
+CMAKE_BUILD_TYPE:STRING=Release
 
 //Enable/Disable color output during build.
 CMAKE_COLOR_MAKEFILE:BOOL=ON
@@ -335,6 +336,8 @@ CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
 HAVE_ASAN:INTERNAL=
 //Test HAVE__O0
 HAVE__O0:INTERNAL=1
+//Test HAVE__O2
+HAVE__O2:INTERNAL=1
 //Test HAVE__Wall
 HAVE__Wall:INTERNAL=1
 //Test HAVE__Wconversion

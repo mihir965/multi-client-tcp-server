@@ -6,5 +6,5 @@ C_DEFINES =
 
 C_INCLUDES = 
 
-C_FLAGS = -g -std=gnu11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Wdouble-promotion -O0 -g -fno-omit-frame-pointer
+C_FLAGS = -O3 -DNDEBUG -std=gnu11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Wdouble-promotion -O2 -fno-omit-frame-pointer
 

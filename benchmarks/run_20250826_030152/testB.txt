@@ -1,0 +1,5 @@
+=== loadgen summary ===
+publishers=50 subscribers=10 rate_per_pub=20 rps duration=30s
+sent_total=30050  (~1001.7 msg/s)  pub_errors=0
+recv_total=300500  sub_errors=0
+latency_ms n=280500 p50=1.312 p95=2.450 p99=2.826 avg=1.388

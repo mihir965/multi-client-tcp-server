@@ -611,3 +611,41 @@ events:
         
       exitCode: 2
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCCompilerFlag.cmake:51 (cmake_check_compiler_flag)"
+      - "CMakeLists.txt:19 (check_c_compiler_flag)"
+      - "CMakeLists.txt:56 (add_c_flag_if_supported)"
+    checks:
+      - "Performing Test HAVE__O2"
+    directories:
+      source: "/home/dr_crocs_22/projects/concurrent_server/build/CMakeFiles/CMakeScratch/TryCompile-kHDEeb"
+      binary: "/home/dr_crocs_22/projects/concurrent_server/build/CMakeFiles/CMakeScratch/TryCompile-kHDEeb"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "HAVE__O2"
+      cached: true
+      stdout: |
+        Change Dir: '/home/dr_crocs_22/projects/concurrent_server/build/CMakeFiles/CMakeScratch/TryCompile-kHDEeb'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_31bee/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_31bee.dir/build.make CMakeFiles/cmTC_31bee.dir/build
+        gmake[1]: Entering directory '/home/dr_crocs_22/projects/concurrent_server/build/CMakeFiles/CMakeScratch/TryCompile-kHDEeb'
+        Building C object CMakeFiles/cmTC_31bee.dir/src.c.o
+        /usr/bin/cc -DHAVE__O2  -std=gnu11   -O2 -o CMakeFiles/cmTC_31bee.dir/src.c.o -c /home/dr_crocs_22/projects/concurrent_server/build/CMakeFiles/CMakeScratch/TryCompile-kHDEeb/src.c
+        Linking C executable cmTC_31bee
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_31bee.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_31bee.dir/src.c.o -o cmTC_31bee 
+        gmake[1]: Leaving directory '/home/dr_crocs_22/projects/concurrent_server/build/CMakeFiles/CMakeScratch/TryCompile-kHDEeb'
+        
+      exitCode: 0
+...
